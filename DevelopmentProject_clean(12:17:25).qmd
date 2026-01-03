@@ -1,0 +1,1016 @@
+---
+title: "Development Chapter"
+format: html
+editor: visual
+---
+
+## Setting up Environment
+
+Emptying the current environment
+
+```{r}
+rm(list=ls()) 
+options(stringsAsFactors = FALSE)
+graphics.off()
+```
+
+Working directory is set to the folder of the quarto file and cannot be changed
+
+Opening all necessary packages
+
+```{r}
+#install.packages("ggplot2")
+library(ggplot2)
+#install.packages("plyr")
+library(plyr)
+#install.packages("scales")
+library(scales)
+#install.packages("dplyr")
+library(dplyr)
+#install.packages("tidyr")
+library(tidyr)
+#install.packages("forcats")
+library(forcats)
+#install.packages("lme4")
+library(lme4)
+#install.packages("lmerTest")
+library(lmerTest)
+#install.packages("emmeans")
+library(emmeans)
+#library(nlme)
+#install.packages("robustlmm")
+#library(robustlmm)
+#install.packages("interactions")
+library(interactions)
+#install.packages("maps")
+library(maps)
+#install.packages("cowplot")
+library(cowplot)
+#install.packages("ggspatial")
+library(ggspatial)
+#install.packages("sf")
+library(sf)
+#install.packages("googleway")
+library(googleway)
+#install.packages("ggrepel")
+library(ggrepel)
+#install.packages("rnaturalearth")
+library(rnaturalearth)
+#install.packages("rnaturalearthdata")
+library(rnaturalearthdata)
+#library(rgeos)
+#install.packages("psych")
+library(psych)
+#install.packages("patchwork")
+library(patchwork)
+```
+
+#Load combined population data csv
+
+```{r}
+pop<-read.csv("population_data_cleaned_noBUCK.csv")
+```
+
+Figure 1a
+```{r}
+#Mapping code
+world <- ne_countries(scale = "medium", returnclass = "sf")
+class(world)
+
+n.america.pops <- ggplot(data = world) +
+  geom_sf(fill = NA, color = NA, size = 1.2) +
+  geom_point(data = pop, aes(x = longitude, y = latitude, shape = species), color = "black", size = 1.5) +
+  scale_shape_manual(values = c(
+    "longifolia" = 16,  # solid circle
+    "buckleyi" = 5,  # solid triangle
+    "nivalis" = 15,  # solid square
+    "nana" = 3,   # plus
+    "roemeriana" = 1,    # open circle
+    "drummondii" = 17,   #bold cross
+    "gracilis" = 2.  #open triangle
+  )) +
+  coord_sf(xlim = c(-170, -50), ylim = c(23, 75), expand = FALSE) +
+  theme_cowplot() +
+  theme(
+    axis.title = element_blank(),       # Remove axis titles
+    axis.text = element_blank(),        # Remove tick labels
+    axis.ticks = element_blank(),       # Remove tick marks
+    axis.line = element_blank(),        # Remove axis borders
+    panel.grid = element_blank(),       # Remove background gridlines
+    legend.position = "none"            # Hide any legends
+  )
+
+n.america.pops
+
+```
+
+
+# Histology
+
+Read in histology csvs
+
+```{r}
+hist<-read.csv("histology.csv")
+
+hist_long<-read.csv("histology_long_format.csv")
+```
+
+
+Pairwise trait correlation between ovary size and petal length (Table S2 AND Figure S2f)
+
+```{r}
+traits <- hist[, c("max.ovary.length", "max.ovary.width", "max.petal.length")]
+
+cor_results <- corr.test(traits, 
+                         use = "pairwise", 
+                         method = "spearman", 
+                         adjust = "bonferroni")
+
+# View correlation matrix
+cor_results$r
+
+# View p-values after Bonferroni correction
+cor_results$p
+
+#Dissertation FIGURE 1.4d
+petal.ovary <- ggplot(hist, aes(max.petal.length, max.ovary.length, shape = species))+
+  geom_point(aes(shape = species), size = 1.0, color = "black")+
+  scale_shape_manual(values = c(
+    "longifolia" = 16,  # solid circle
+    "buckleyi" = 5,  # solid triangle
+    "nivalis" = 15,  # solid square
+    "nana" = 3,   # plus
+    "roemeriana" = 1,    # open circle
+    "drummondii" = 17,   #bold cross
+    "gracilis" = 2.  #open triangle
+  )) +
+  theme_classic()+
+  theme(panel.background = element_blank(), 
+        axis.title = element_text(size = 10),
+        axis.text = element_text(size = 10))+
+  xlab("Petal Length (um)")+
+  ylab("Ovary Length (um)")+
+  labs(color = "Species") +
+ theme(
+  legend.position = c(0.9, 0.3),  # (x, y) in normalized plot coordinates (0 to 1)
+  legend.key.size = unit(0.8, "lines"),
+  legend.text = element_text(size = 7),
+  legend.title = element_text(size = 8)
+)
+
+petal.ovary
+
+```
+
+### Analysis
+
+#### Mixed Effects Models (Tables 1, S3, S4, S5)
+
+```{r}
+#Models 1 and 3 are the same model, but morph category factors are releveled to allow for pairwise comparison between all three. Model 2  combines categories PS and PM (pop morph) for comparison with Model 1. Model 2 shows a significant interaction effect, but Model 1 is not significant. (Table 1)
+
+#Convert unique ovary to a character, instead of a number
+hist_long$unique.ovary <- as.character(hist_long$unique.ovary)
+
+#Run a model with an interaction between morph category and ovary length to address the change in slope of relationship between ovary length and ovule size across morph categories
+mm.ovule.diam.1 <- lmer(separated.ov.avg ~ morph.cat.long * max.ovary.length + max.petal.length + species + (1|id/unique.ovary), data = hist_long)
+summary(mm.ovule.diam.1) #Compare this with anova output
+anova(mm.ovule.diam.1) #The interaction term is not significant
+
+#Let's run a model that evaluates the interaction between pop morph and ovary length. Pop morph effectively combines the PS and PM categories into one group. 
+mm.ovule.diam.2 <- lmer(separated.ov.avg ~ pop.morph * max.ovary.length + max.petal.length + species + (1|id/unique.ovary), data = hist_long)
+summary(mm.ovule.diam.2) 
+anova(mm.ovule.diam.2) 
+
+#To relevel the first model to test for PS as the reference (shows if there is significant difference between PS and M - NO)
+hist_long$morph.cat.long <- factor(hist_long$morph.cat.long)
+hist_long$morph.cat.long <- relevel(hist_long$morph.cat.long, ref = "plastic single")
+
+mm.ovule.diam.3 <- lmer(separated.ov.avg ~ morph.cat.long * max.ovary.length + max.petal.length + species + (1|id/unique.ovary), data = hist_long)
+summary(mm.ovule.diam.3) #Compare this with anova output
+anova(mm.ovule.diam.3)
+
+#Revert character state of morph.category back to original state
+hist_long$morph.cat.long <- relevel(hist_long$morph.cat.long, ref = "fixed single")
+hist_long$morph.cat.long <- as.character(hist_long$morph.cat.long)
+
+#Using interaction package instead of emmeans, because it's better for interactions with a continuous variable
+slope_contrasts.mm.ovule.diam.2 <- sim_slopes(
+  mm.ovule.diam.2,
+  max.ovary.length,
+  modx=pop.morph,
+  # mod2=hemi,
+  centered = "all",
+  johnson_neyman = TRUE,
+  jnplot = TRUE,
+  jnalpha = 0.05,
+  # robust = TRUE,
+  digits = getOption("jtools-digits", default = 4),
+  pvals = TRUE
+)
+ 
+print(slope_contrasts.mm.ovule.diam.2) #This tells me if the slopes are significantly different from slope = 0. YES for all categories
+
+emtrends(mm.ovule.diam.2, pairwise ~ pop.morph, var = "max.ovary.length")
+
+#Running the same model as Model 1, but without the interaction (because it is not significant)
+mm.ovule.diam.4 <- lmer(separated.ov.avg ~ morph.cat.long + max.ovary.length + max.petal.length + species + (1|id/unique.ovary), data = hist_long)
+summary(mm.ovule.diam.4) #Compare this with anova output
+anova(mm.ovule.diam.4) #The interaction term is not significant
+
+emm.ovule.diam.4 <- emmeans(mm.ovule.diam.4, ~morph.cat.long)
+pairs(emm.ovule.diam.4)
+```
+
+Mixed Effects Model for Placenta Short
+
+```{r}
+placenta.short <- lmer(max.placenta.short.height. ~ morph.cat.long + species + (1|id/unique.ovary), data = hist_long)
+summary(placenta.short)
+anova(placenta.short)
+
+emm.placenta.short <- emmeans(placenta.short, ~morph.cat.long)
+pairs(emm.placenta.short)
+
+```
+
+T-tests for Histology Section Figures
+
+```{r}
+#T-tests for Dissertation Figure 1.3
+
+#Drummondii vs. Roemeriana
+hist_long.d.r <- filter(hist_long, species %in% c("roemeriana", "drummondii"))
+
+dru.roe.ovary.ov <- t.test(hist_long.d.r$ov.diam.ovary.length ~ hist_long.d.r$morph.cat.long)
+dru.roe.ovary.ov
+
+dru.roe.ov <- t.test(hist_long.d.r$separated.ov.avg ~ hist_long.d.r$morph.cat.long)
+dru.roe.ov
+
+dru.roe.placenta <- t.test(hist_long.d.r$max.placenta.short.height. ~ hist_long.d.r$morph.cat.long)
+dru.roe.placenta
+
+hist.d.r <- filter(hist, species %in% c("roemeriana", "drummondii"))
+
+dru.roe.ovary.l <- t.test(hist.d.r$max.ovary.length ~ hist.d.r$morph.category)
+dru.roe.ovary.l
+
+dru.roe.ovary.w <- t.test(hist.d.r$max.ovary.width ~ hist.d.r$morph.category)
+dru.roe.ovary.w
+
+#Longifolia
+hist_long.l <- filter(hist_long, species == "longifolia")
+hist_long.l1 <- subset(hist_long.l, hist_long.l$morph.cat.long!="fixed single")
+hist_long.l2 <- subset(hist_long.l, hist_long.l$morph.cat.long!="multi")
+hist_long.l3 <- subset(hist_long.l, hist_long.l$morph.cat.long!="plastic single")
+
+l1.ovary.ov <- t.test(hist_long.l1$ov.diam.ovary.length ~ hist_long.l1$morph.cat.long)
+l1.ovary.ov
+
+l1.ov <- t.test(hist_long.l1$separated.ov.avg ~ hist_long.l1$morph.cat.long)
+l1.ov
+
+l1.placenta <- t.test(hist_long.l1$max.placenta.short.height. ~ hist_long.l1$morph.cat.long)
+l1.placenta
+
+l2.ovary.ov <- t.test(hist_long.l2$ov.diam.ovary.length ~ hist_long.l2$morph.cat.long)
+l2.ovary.ov
+
+l2.ov <- t.test(hist_long.l2$separated.ov.avg ~ hist_long.l2$morph.cat.long)
+l2.ov
+
+l2.placenta <- t.test(hist_long.l2$max.placenta.short.height. ~ hist_long.l2$morph.cat.long)
+l2.placenta
+
+l3.ovary.ov <- t.test(hist_long.l3$ov.diam.ovary.length ~ hist_long.l3$morph.cat.long)
+l3.ovary.ov
+
+l3.ov <- t.test(hist_long.l3$separated.ov.avg ~ hist_long.l3$morph.cat.long)
+l3.ov
+
+l3.placenta <- t.test(hist_long.l3$max.placenta.short.height. ~ hist_long.l3$morph.cat.long)
+l3.placenta
+
+hist.l <- filter(hist, species == "longifolia")
+hist.l1 <- subset(hist.l, hist.l$morph.category!="fixed single")
+hist.l2 <- subset(hist.l, hist.l$morph.category!="multi")
+hist.l3 <- subset(hist.l, hist.l$morph.category!="plastic single")
+
+l1.ovary.l <- t.test(hist.l1$max.ovary.length ~ hist.l1$morph.category)
+l1.ovary.l
+
+l2.ovary.l <- t.test(hist.l2$max.ovary.length ~ hist.l2$morph.category)
+l2.ovary.l
+
+l3.ovary.l <- t.test(hist.l3$max.ovary.length ~ hist.l3$morph.category)
+l3.ovary.l
+
+l1.ovary.w <- t.test(hist.l1$max.ovary.width ~ hist.l1$morph.category)
+l1.ovary.w
+
+l2.ovary.w <- t.test(hist.l2$max.ovary.width ~ hist.l2$morph.category)
+l2.ovary.w
+
+l3.ovary.w <- t.test(hist.l3$max.ovary.width ~ hist.l3$morph.category)
+l3.ovary.w
+
+#Nivalis
+hist_long.niv <- filter(hist_long, species == "nivalis")
+
+niv.ovary.ov <- t.test(hist_long.niv$ov.diam.ovary.length ~ hist_long.niv$morph.cat.long)
+niv.ovary.ov
+
+niv.ov <- t.test(hist_long.niv$separated.ov.avg ~ hist_long.niv$morph.cat.long)
+niv.ov
+
+niv.placenta <- t.test(hist_long.niv$max.placenta.short.height. ~ hist_long.niv$morph.cat.long)
+niv.placenta
+
+hist.niv <- filter(hist, species == "nivalis")
+
+niv.ovary.l <- t.test(hist.niv$max.ovary.length ~ hist.niv$morph.category)
+niv.ovary.l
+
+niv.ovary.w <- t.test(hist.niv$max.ovary.width ~ hist.niv$morph.category)
+niv.ovary.w
+
+#Nana
+hist_long.na <- filter(hist_long, species == "nana")
+
+na.ovary.ov <- t.test(hist_long.na$ov.diam.ovary.length ~ hist_long.na$morph.cat.long)
+na.ovary.ov
+
+na.ov <- t.test(hist_long.na$separated.ov.avg ~ hist_long.na$morph.cat.long)
+na.ov
+
+na.placenta <- t.test(hist_long.na$max.placenta.short.height. ~ hist_long.na$morph.cat.long)
+na.placenta
+
+hist.na <- filter(hist, species == "nana")
+
+na.ovary.l <- t.test(hist.na$max.ovary.length ~ hist.na$morph.category)
+na.ovary.l
+
+na.ovary.w <- t.test(hist.na$max.ovary.width ~ hist.na$morph.category)
+na.ovary.w
+```
+
+
+### Plotting Figures
+
+#### Figures 2a,b
+
+```{r}
+#Color scheme
+colors_group = c("olivedrab3", "#44AA99", "plum4")
+
+colors_group2 = c("plum4", "olivedrab3")
+
+hist_long$species_short <- factor(hist_long$species_short,
+    levels = c('grac', 'dru', 'roe', 'long', 'niv', 'nana', 'buck'),ordered = TRUE)
+
+#Shorten morph category names
+hist_long <- hist_long %>%
+  mutate(morph.cat.long_short = recode(morph.cat.long,
+    "fixed single" = "FS",
+    "plastic single" = "PS",
+    "multi" = "PM"))
+
+hist_long$morph.cat.long_short <- factor(hist_long$morph.cat.long_short,
+    levels = c('FS', 'PS', 'PM'),ordered = TRUE)
+
+hist$species <- factor(hist$species,
+    levels = c('gracilis', 'drummondii', 'roemeriana', 'longifolia', 'nivalis', 'nana', 'buckleyi'),ordered = TRUE)
+
+#Ovule diameter / Ovary length
+ov.diam.ovary <- ggplot(hist_long, aes(morph.cat.long_short, ov.diam.ovary.length))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=morph.cat.long_short), size = 0.8)+
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  theme_bw()+
+  geom_boxplot(alpha=0) +
+  scale_y_continuous(limits = c(0.1, 0.9))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text.x = element_text(size = 8))+
+  labs(x="Ovule Packaging Morph", y="Ovule Primordia Diameter / Ovary Length")+
+  theme(legend.position = "none")
+
+ov.diam.ovary
+
+#Placenta proliferation
+placenta <- ggplot(hist_long, aes(morph.cat.long_short, max.placenta.short.height.))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=morph.cat.long_short), size = 0.8)+
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  theme_bw()+
+  geom_boxplot(alpha=0) +
+  scale_y_continuous(limits = c(1.0, 1.4))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text.x = element_text(size = 8))+
+  labs(x="Ovule Packaging Morph", y="Placenta Proliferation")+
+  theme(legend.position = "none")
+
+placenta
+```
+
+#### Supplementary Figures (S2)
+
+```{r}
+#Linear plots of ovary length to ovule primordia diameter - three categories
+hist.ovary <- ggplot(hist_long, 
+                     aes(max.ovary.length, separated.ov.avg, col = morph.cat.long_short))+
+  geom_point(aes(color = morph.cat.long_short), size = 0.8)+
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  stat_smooth(method = "lm", se = FALSE)+
+  theme_classic()+
+  theme(panel.background = element_blank(), 
+        axis.title = element_text(size = 10),
+        axis.text = element_text(size = 10))+
+  xlab("Ovary Length (um)")+
+  ylab("Ovule Diameter (um)")+
+  theme(legend.position = "none")
+
+hist.ovary
+
+#Linear plots of ovary length to ovule primordia diameter - just FS vs. PS/PM together
+hist.ovary2 <- ggplot(hist_long, aes(max.ovary.length, separated.ov.avg, col = pop.morph))+
+  geom_point(aes(color = pop.morph), size = 0.8)+
+  scale_fill_manual(values = colors_group2) +
+  scale_color_manual(values = colors_group2) +
+  stat_smooth(method = "lm", se = FALSE)+ 
+  theme_classic()+ 
+  theme(panel.background = element_blank(), 
+        axis.title = element_text(size = 10),
+        axis.text = element_text(size = 10))+
+  xlab("Ovary Length (um)")+ 
+  ylab("Ovule Diameter (um)")+ 
+  theme(legend.position = "none")
+
+hist.ovary2
+
+#Shorten morph category names for hist2 df
+hist <- hist %>%
+  mutate(morph.category_short = recode(morph.category,
+    "fixed single" = "FS",
+    "plastic single" = "PS",
+    "multi" = "PM"))
+
+hist$morph.category_short <- factor(hist$morph.category_short,
+    levels = c('FS', 'PS', 'PM'),ordered = TRUE)
+
+hist$species_short <- factor(hist$species_short,
+    levels = c('grac', 'dru', 'roe', 'long', 'niv', 'nana', 'buck'),ordered = TRUE)
+
+#Ovary length 
+hist.ovary.length <- ggplot(hist, aes(morph.category_short, max.ovary.length))+ 
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+ 
+  geom_jitter(height=0, width=0.1, aes(color=morph.category_short), size = 0.8)+ 
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  theme_bw()+ geom_boxplot(alpha=0) +
+  scale_y_continuous(limits = c(50, 350))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text.x = element_text(size = 8))+
+  theme(legend.position = "none")+
+  labs(x="Ovule Packaging Morph", y="Maximum Ovary Length (um)")
+
+hist.ovary.length
+
+#Ovary width 
+hist.ovary.width <- ggplot(hist, aes(morph.category_short, max.ovary.width))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=morph.category_short), size = 0.8)+
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  theme_bw()+ geom_boxplot(alpha=0) +
+  scale_y_continuous(limits = c(100, 475))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text.x = element_text(size = 8))+
+  theme(legend.position = "none")+
+  labs(x="Ovule Packaging Morph", y="Maximum Ovary Width (um)")
+
+hist.ovary.width
+
+#Ovule diameter 
+hist.ovule <- ggplot(hist_long, aes(morph.cat.long_short, separated.ov.avg))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=morph.cat.long_short), size = 0.8)+
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  theme_bw()+ 
+  geom_boxplot(alpha=0) +
+  scale_y_continuous(limits = c(40, 130))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text.x = element_text(size = 8))+
+  theme(legend.position = "none")+
+  labs(x="Ovule Packaging Morph", y="Average Ovule Primordia Diameter (um)")
+
+hist.ovule
+```
+
+## Ovaries
+
+Read csv files for Histology - Ovaries AND for longifolia ovary data
+
+```{r}
+ovary<-read.csv("ovary.csv")
+
+ovary_long<-read.csv("ovary_long_format.csv")
+```
+
+###Analysis
+
+#### Mixed Effects Model
+
+```{r}
+#Convert unique ovary to a character, instead of a number
+ovary_long$unique.ovary <- as.character(ovary_long$unique.ovary)
+
+#To run the following models, I need to convert to ovary.cat and species to factors
+ovary_long$ovary.cat <- factor(as.character(ovary_long$ovary.cat))
+ovary_long$species <- factor(as.character(ovary_long$species))
+
+#Model with interaction to test the slope of linear model by treatment
+mm.ovule.l1 <- lmer(separated.ov.avg ~ ovary.cat * ovary.length.1 + species + (1|unique.ovary), data = ovary_long)
+summary(mm.ovule.l1)
+anova(mm.ovule.l1)
+
+#This tests if slopes are significantly different from zero.
+slope_contrasts.mm.ovule.l1 <- sim_slopes(
+  mm.ovule.l1,
+  ovary.length.1,
+  modx=ovary.cat,
+  # mod2=hemi,
+  centered = "all",
+  johnson_neyman = TRUE,
+  jnplot = TRUE,
+  jnalpha = 0.05,
+  # robust = TRUE,
+  digits = getOption("jtools-digits", default = 4),
+  pvals = TRUE
+)
+ 
+print(slope_contrasts.mm.ovule.l1) #This tells me if the slopes are significantly different from slope = 0. YES for all categories
+
+#Posthoc test for significant differences between the slopes of the categories
+emtrends(mm.ovule.l1, pairwise ~ ovary.cat, var = "ovary.length.1")
+```
+
+####T-tests for Figures
+
+```{r}
+#Figure 1.3B and 1.5A,B
+#Drummondii vs. Roemeriana
+ovary.d.r <- filter(ovary, species %in% c("roemeriana", "drummondii"))
+
+dru.roe.ovary <- t.test(ovary.d.r$ovary.length.1 ~ ovary.d.r$ovary.cat)
+dru.roe.ovary
+
+dru.roe.ovary2 <- t.test(ovary.d.r$ovary.width.1 ~ ovary.d.r$ovary.cat)
+dru.roe.ovary2
+
+#Longifolia
+ovary.l <- filter(ovary, species == "longifolia")
+ovary.l1 <- subset(ovary.l, ovary.l$ovary.cat!="fixed single")
+ovary.l2 <- subset(ovary.l, ovary.l$ovary.cat!="multi")
+ovary.l3 <- subset(ovary.l, ovary.l$ovary.cat!="plastic single")
+
+l1.ovary <- t.test(ovary.l1$ovary.length.1 ~ ovary.l1$ovary.cat)
+l1.ovary
+
+l1.ovary2 <- t.test(ovary.l1$ovary.width.1 ~ ovary.l1$ovary.cat)
+l1.ovary2
+
+l2.ovary <- t.test(ovary.l2$ovary.length.1 ~ ovary.l2$ovary.cat)
+l2.ovary
+
+l2.ovary2 <- t.test(ovary.l2$ovary.width.1 ~ ovary.l2$ovary.cat)
+l2.ovary2
+
+l3.ovary <- t.test(ovary.l3$ovary.length.1 ~ ovary.l3$ovary.cat)
+l3.ovary
+
+l3.ovary2 <- t.test(ovary.l3$ovary.width.1 ~ ovary.l3$ovary.cat)
+l3.ovary2
+
+#Nivalis
+ovary.niv <- filter(ovary, species == "nivalis")
+
+niv.ovary <- t.test(ovary.niv$ovary.length.1 ~ ovary.niv$ovary.cat)
+niv.ovary
+
+niv.ovary2 <- t.test(ovary.niv$ovary.width.1 ~ ovary.niv$ovary.cat)
+niv.ovary2
+
+#Figure 2C
+#Drummondii vs. Roemeriana
+ovary_long.d.r <- filter(ovary_long, species %in% c("roemeriana", "drummondii"))
+
+dru.roe.ov <- t.test(ovary_long.d.r$separated.ov.avg ~ ovary_long.d.r$ovary.cat)
+dru.roe.ov
+
+dru.roe.ov2 <- t.test(ovary_long.d.r$sep.ov.width ~ ovary_long.d.r$ovary.cat)
+dru.roe.ov2
+
+#Longifolia
+ovary_long.l <- filter(ovary_long, species == "longifolia")
+ovary_long.l1 <- subset(ovary_long.l, ovary_long.l$ovary.cat!="fixed single")
+ovary_long.l2 <- subset(ovary_long.l, ovary_long.l$ovary.cat!="multi")
+ovary_long.l3 <- subset(ovary_long.l, ovary_long.l$ovary.cat!="plastic single")
+
+l1.ov <- t.test(ovary_long.l1$separated.ov.avg ~ ovary_long.l1$ovary.cat)
+l1.ov
+
+l1.ov2 <- t.test(ovary_long.l1$sep.ov.width ~ ovary_long.l1$ovary.cat)
+l1.ov2
+
+l2.ov <- t.test(ovary_long.l2$separated.ov.avg ~ ovary_long.l2$ovary.cat)
+l2.ov
+
+l2.ov2 <- t.test(ovary_long.l2$sep.ov.width ~ ovary_long.l2$ovary.cat)
+l2.ov2
+
+l3.ov <- t.test(ovary_long.l3$separated.ov.avg ~ ovary_long.l3$ovary.cat)
+l3.ov
+
+l3.ov2 <- t.test(ovary_long.l3$sep.ov.width ~ ovary_long.l3$ovary.cat)
+l3.ov2
+
+#Nivalis
+ovary_long.niv <- filter(ovary_long, species == "nivalis")
+
+niv.ov <- t.test(ovary_long.niv$separated.ov.avg ~ ovary_long.niv$ovary.cat)
+niv.ov
+
+niv.ov2 <- t.test(ovary_long.niv$sep.ov.width ~ ovary_long.niv$ovary.cat)
+niv.ov2
+
+#Nana
+ovary_long.na <- filter(ovary_long, species == "nana")
+
+na.ov <- t.test(ovary_long.na$separated.ov.avg ~ ovary_long.na$ovary.cat)
+na.ov
+
+na.ov2 <- t.test(ovary_long.na$sep.ov.width ~ ovary_long.na$ovary.cat)
+na.ov2
+```
+
+### Plotting figures for publication
+
+#### Figures 2b,c
+
+```{r}
+#Color scheme
+colors_group = c("olivedrab3", "#44AA99", "plum4")
+
+#Prepare ordering of species and ovary categories for the figures
+ovary$species_short <- factor(ovary$species_short,
+    levels = c('grac', 'dru', 'roe', 'long', 'niv', 'nana', 'buck'),ordered = TRUE)
+
+ovary$ovary.cat <- factor(ovary$ovary.cat,
+    levels = c('fixed single', 'plastic single', 'multi'),ordered = TRUE)
+
+ovary$ovary.cat_short <- factor(ovary$ovary.cat_short,
+    levels = c('FS', 'PS', 'PM'),ordered = TRUE)
+
+ovary_long$species_short <- factor(ovary_long$species_short,
+    levels = c('grac', 'dru', 'roe', 'long', 'niv', 'nana', 'buck'),ordered = TRUE)
+
+ovary_long$ovary.cat <- factor(ovary_long$ovary.cat,
+    levels = c('fixed single', 'plastic single', 'multi'),ordered = TRUE)
+
+ovary_long$ovary.cat_short <- factor(ovary_long$ovary.cat_short,
+    levels = c('FS', 'PS', 'PM'),ordered = TRUE)
+
+#Ovary length
+ovary.length <- ggplot(ovary, aes(ovary.cat_short, ovary.length.1))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=ovary.cat), size = 0.8)+
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  theme_bw()+
+  geom_boxplot(alpha=0) +
+  scale_y_continuous(limits = c(900, 3100))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text.x = element_text(size = 8))+
+  labs(x="Ovule Packaging Morph", y="Ovary Length (um)")+
+  theme(legend.position = "none")
+
+ovary.length
+
+#Ovule length  
+ovule.length <- ggplot(ovary_long, aes(ovary.cat_short, separated.ov.avg))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=ovary.cat), size = 0.8)+
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  theme_bw ()+
+  geom_boxplot(alpha=0) +
+  scale_y_continuous(limits = c(300, 1600))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text.x = element_text(size = 8))+
+  labs(x="Ovule Packaging Morph", y="Ovule Length (um)")+
+  theme(legend.position = "none")
+
+ovule.length
+```
+
+#### Supplemental Figure S3
+
+```{r}
+#Linear model figure
+ovary.ovary <- ggplot(ovary_long, aes(ovary.length.1, separated.ov.avg, col = ovary.cat))+
+  geom_point(aes(color = ovary.cat), size = 0.8)+
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  stat_smooth(method = "lm", se = FALSE)+
+  theme_classic()+
+  theme(panel.background = element_blank(), 
+        axis.title = element_text(size = 10),
+        axis.text = element_text(size = 10))+
+  xlab("Ovary length (um)")+
+  ylab("Ovule length (um)")+
+  theme(legend.position = "none")
+
+ovary.ovary
+
+#Ovary width
+ovary.width <- ggplot(ovary, aes(ovary.cat_short, ovary.width.1))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=ovary.cat), size = 0.8)+
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  theme_bw ()+
+  geom_boxplot(alpha=0) +
+  scale_y_continuous(limits = c(500, 1600))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text = element_text(size = 8))+
+  labs(x="Species", y="Ovary Width (um)")+
+  theme(legend.position = "none")
+
+ovary.width
+
+#Ovule width
+ovule.width <- ggplot(ovary_long, aes(ovary.cat_short, sep.ov.width))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=ovary.cat), size = 0.8)+
+  geom_boxplot(alpha=0) +
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  theme_bw()+
+  scale_y_continuous(limits = c(150, 650))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text = element_text(size = 8))+
+  labs(x="Species", y="Ovule Width (um)")+
+  theme(legend.position = "none")
+
+ovule.width
+
+```
+
+## Fruits
+
+Read csv files for Histology - Fruits
+
+```{r}
+#Read csv for fruit data
+fruit<-read.csv("fruit.csv")
+fruit.asym<-read.csv("fruit_long_format.csv")
+
+```
+
+### Analysis
+
+#### Mixed Effects Models
+
+```{r}
+#Interaction model between fruit size and morph category
+mm.seed.l1 <- lmer(separated.seed.avg ~ fruit.cat * f.length.avg + species + (1|pop.id/id), data = fruit.asym)
+summary(mm.seed.l1)
+anova(mm.seed.l1)
+
+#Using interaction package sim_slopes posthoc test of difference from slope = 0
+slope_contrasts.mm.seed.l1 <- sim_slopes(
+  mm.seed.l1,
+  f.length.avg,
+  modx=fruit.cat,
+  # mod2=hemi,
+  centered = "all",
+  johnson_neyman = TRUE,
+  jnplot = TRUE,
+  jnalpha = 0.05,
+  # robust = TRUE,
+  digits = getOption("jtools-digits", default = 4),
+  pvals = TRUE
+)
+ 
+print(slope_contrasts.mm.seed.l1) #This tells me if the slopes are significantly different from slope = 0. YES for all categories
+
+#Posthoc test for significant differences between the slopes of the categories
+emtrends(mm.seed.l1, pairwise ~ fruit.cat, var = "f.length.avg")
+
+```
+
+
+```{r}
+#Simple t-test comparisons within (and between species pairs) species to start.
+
+#Figure 2e and S4
+#Drummondii vs. Roemeriana
+fruit.d.r <- filter(fruit, species %in% c("roemeriana", "drummondii"))
+
+dru.roe.fruit <- t.test(fruit.d.r$f.length.avg ~ fruit.d.r$fruit.cat)
+dru.roe.fruit
+
+dru.roe.fruit.w <- t.test(fruit.d.r$f.width.avg ~ fruit.d.r$fruit.cat)
+dru.roe.fruit.w
+
+#Longifolia
+fruit.l <- filter(fruit, species == "longifolia")
+
+l.fruit <- t.test(fruit.l$f.length.avg ~ fruit.l$fruit.cat)
+l.fruit
+
+l.fruit.w <- t.test(fruit.l$f.width.avg ~ fruit.l$fruit.cat)
+l.fruit.w
+
+#Figure 2f and S4
+#Drummondii vs. Roemeriana
+fruit.asym.d.r <- filter(fruit.asym, species %in% c("roemeriana", "drummondii"))
+
+dru.roe.seed <- t.test(fruit.asym.d.r$separated.seed.avg ~ fruit.asym.d.r$fruit.cat)
+dru.roe.seed
+
+dru.roe.seed.w <- t.test(fruit.asym.d.r$sep.seed.width ~ fruit.asym.d.r$fruit.cat)
+dru.roe.seed.w
+
+#Longifolia
+fruit.asym.l <- filter(fruit.asym, species == "longifolia")
+fruit.asym.l1 <- subset(fruit.asym.l, fruit.asym.l$fruit.cat!="fixed single")
+fruit.asym.l2 <- subset(fruit.asym.l, fruit.asym.l$fruit.cat!="multi")
+fruit.asym.l3 <- subset(fruit.asym.l, fruit.asym.l$fruit.cat!="plastic single")
+
+l1.seed <- t.test(fruit.asym.l1$separated.seed.avg ~ fruit.asym.l1$fruit.cat)
+l1.seed
+
+l1.seed.w <- t.test(fruit.asym.l1$sep.seed.width ~ fruit.asym.l1$fruit.cat)
+l1.seed.w
+
+l2.seed <- t.test(fruit.asym.l2$separated.seed.avg ~ fruit.asym.l2$fruit.cat)
+l2.seed
+
+l2.seed.w <- t.test(fruit.asym.l2$sep.seed.width ~ fruit.asym.l2$fruit.cat)
+l2.seed.w
+
+l3.seed <- t.test(fruit.asym.l3$separated.seed.avg ~ fruit.asym.l3$fruit.cat)
+l3.seed
+
+l3.seed.w <- t.test(fruit.asym.l3$sep.seed.width ~ fruit.asym.l3$fruit.cat)
+l3.seed.w
+
+#Nivalis
+fruit.asym.niv <- filter(fruit.asym, species == "nivalis")
+
+niv.seed <- t.test(fruit.asym.niv$separated.seed.avg ~ fruit.asym.niv$fruit.cat)
+niv.seed
+
+niv.seed.w <- t.test(fruit.asym.niv$sep.seed.width ~ fruit.asym.niv$fruit.cat)
+niv.seed.w
+```
+
+#### Plotting Figures
+
+### Figures 2d,e
+
+```{r}
+#Color scheme
+#This is similar to "viridis" hcl color palette that is supposed to be color-blind friendly
+colors_group = c("olivedrab3", "#44AA99", "plum4")
+
+#Reorder species and morphs in fruit dataframe
+fruit$species <- factor(fruit$species,
+    levels = c('drummondii', 'roemeriana', 'longifolia', 'nivalis'),ordered = TRUE)
+
+fruit$species_short <- factor(fruit$species_short,
+    levels = c('dru', 'roe', 'long', 'niv'),ordered = TRUE)
+
+fruit$fruit.cat_short <- factor(fruit$fruit.cat_short,
+    levels = c('FS', 'PS', 'PM'),ordered = TRUE)
+
+fruit$fruit.cat <- factor(fruit$fruit.cat,
+    levels = c('fixed single', 'plastic single', 'multi'),ordered = TRUE)
+
+colors_group2 = c("olivedrab3", "plum4")
+
+fruit.length <- ggplot(fruit, aes(fruit.cat_short, f.length.avg))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=fruit.cat_short), size = 0.8)+
+  geom_boxplot(alpha=0) +
+  scale_fill_manual(values = colors_group2) +
+  scale_color_manual(values = colors_group2) +
+  theme_bw()+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text.x = element_text(size = 8))+
+  labs(x="Seed Packaging Morph", y="Fruit Length (um)")+
+  theme(legend.position = "none")
+
+fruit.length
+
+#Reorder species and morphs in fruit.asym dataframe
+fruit.asym$species <- factor(fruit.asym$species,
+    levels = c('drummondii', 'roemeriana', 'longifolia', 'nivalis'),ordered = TRUE)
+
+fruit.asym$species_short <- factor(fruit.asym$species_short,
+    levels = c('dru', 'roe', 'long', 'niv'),ordered = TRUE)
+
+fruit.asym$fruit.cat <- factor(fruit.asym$fruit.cat,
+    levels = c('fixed single', 'plastic single', 'multi'),ordered = TRUE)
+
+fruit.asym$fruit.cat_short <- factor(fruit.asym$fruit.cat_short,
+    levels = c('FS', 'PS', 'PM'),ordered = TRUE)
+
+seed.length <- ggplot(fruit.asym, aes(fruit.cat_short, separated.seed.avg))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=fruit.cat_short), size = 0.8)+
+  geom_boxplot(alpha=0) +
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  theme_bw()+
+  scale_y_continuous(limits = c(1500, 4500))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text.x = element_text(size = 8))+
+  labs(x="Seed Packaging Morph", y="Seed Length (um)")+
+  theme(legend.position = "none")
+
+seed.length
+```
+
+#### Supplement Figures (Figure S4)
+
+```{r}
+#Fruit width
+fruit.width <- ggplot(fruit, aes(fruit.cat_short, f.width.avg))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=fruit.cat), size = 0.8)+
+  geom_boxplot(alpha=0) +
+  scale_fill_manual(values = colors_group2) +
+  scale_color_manual(values = colors_group2) +
+  theme_bw()+
+  scale_y_continuous(limits = c(1500, 3750))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text.x = element_text(size = 8))+
+  labs(x="Species", y="Fruit Width (um)")+
+  theme(legend.position = "none")
+
+fruit.width
+
+#Seed width
+seed.width <- ggplot(fruit.asym, aes(fruit.cat_short, sep.seed.width))+
+  facet_grid(cols = vars(species_short), scales = "free", space = "free_x")+
+  geom_jitter(height=0, width=0.1, aes(color=fruit.cat), size = 0.8)+
+  geom_boxplot(alpha=0) +
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  theme_bw()+
+  scale_y_continuous(limits = c(900, 2400))+
+  scale_x_discrete(labels = label_wrap(10))+
+  theme(strip.text.x = element_text(size = 9),
+        axis.text.x = element_text(size = 8))+
+  labs(x="Species", y="Seed Width (um)")+
+  theme(legend.position = "none")
+
+seed.width
+
+#Fruit length correlated with seed length
+fruit.ovary <- ggplot(fruit.asym, aes(f.length.avg, separated.seed.avg, col = fruit.cat))+
+  geom_point(aes(color = fruit.cat), size = 0.8)+
+  scale_fill_manual(values = colors_group) +
+  scale_color_manual(values = colors_group) +
+  stat_smooth(method = "lm", se = FALSE)+
+  theme_classic()+
+  theme(panel.background = element_blank(), 
+        axis.title = element_text(size = 10),
+        axis.text = element_text(size = 10))+
+  xlab("Fruit Length (um)")+
+  ylab("Seed Length (um)")+
+  theme(legend.position = "none")
+
+fruit.ovary
+```
+

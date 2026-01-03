@@ -1,0 +1,69 @@
+"id","unique.ovary","species","species_short","pop","pop.morph","morph.category","max.ovary.length","max.ovary.width","max.petal.length"
+"B003-3",1,"buckleyi","buck","B003","multi","multi",262.146,366.294,622.325
+"L015-17",2,"longifolia","long","L015","single","fixed single",244.744,312.331,431.019
+"L023-4",3,"longifolia","long","L023","multi","multi",257.361,338.193,463.801
+"L023-8",4,"longifolia","long","L023","multi","plastic single",230.659,336.147,398.845
+"L200-2",5,"nana","nana","L200","multi","plastic single",267.632,333.03,663.079
+"N016-24",6,"nivalis","niv","N016","multi","plastic single",230.148,303.39,436.129
+"8-DxD-14",7,"drummondii","dru","8D","single","fixed single",176.896,247.364,382.212
+"8-DxD-22",8,"drummondii","dru","8D","single","fixed single",124.167,227.738,273.381
+"10-DxD-13",9,"drummondii","dru","10D","single","fixed single",108.739,208.886,444.206
+"717-22-1",10,"roemeriana","roe","717","multi","multi",326.401,436.519,559.573
+"8-RxR-14",11,"roemeriana","roe","8R","multi","multi",188.85,242.67,478.696
+"8-RxR-24",12,"roemeriana","roe","8R","multi","multi",242.545,320.657,454.959
+"8-RxR-27",13,"roemeriana","roe","8R","multi","multi",279.668,334.178,747.467
+"8-Rsib-17",14,"roemeriana","roe","728","multi","multi",NA,NA,732.958
+"10-Rsib-10",15,"roemeriana","roe","700","multi","multi",311.106,383.646,1193.751
+"10-Rsib-14",16,"roemeriana","roe","700","multi","multi",232.16,321.574,750.438
+"10-Rsib-17",17,"roemeriana","roe","700","multi","multi",219.741,311.489,548.249
+"B002-1",18,"buckleyi","buck","B002","multi","multi",NA,334.877,NA
+"B002-3",19,"buckleyi","buck","B002","multi","multi",196.799,275.229,400.425
+"B002-3",20,"buckleyi","buck","B002","multi","multi",180.341,243.894,425.343
+"L006-1",21,"gracilis","grac","L006","single","fixed single",85.703,143.355,57.178
+"L015-6",22,"longifolia","long","L015","single","fixed single",226.25,307.309,397.401
+"L023-8",23,"longifolia","long","L023","multi","plastic single",216.621,288.462,388.132
+"L110-4",24,"longifolia","long","L110","single","fixed single",253.479,356.974,335.895
+"L136-2",25,"longifolia","long","L136","single","fixed single",200.087,248.602,440.565
+"L145-8",26,"longifolia","long","L145","multi","plastic single",247.33,336.464,382.736
+"L154-2",27,"longifolia","long","L154","single","fixed single",121.946,189.962,147.669
+"L154-2",28,"longifolia","long","L154","single","fixed single",101.329,180.893,137.68
+"L154-5",29,"longifolia","long","L154","single","fixed single",135.566,207.572,231.407
+"L154-6",30,"longifolia","long","L154","single","fixed single",148.026,215.206,224.547
+"L198-10",31,"nana","nana","L198","multi","multi",279.89,317.131,465.467
+"L200-9",32,"nana","nana","L200","multi","multi",322.45,353.098,612.077
+"L201-10",33,"nana","nana","L201","multi","multi",231.633,275.687,329.277
+"N016-4",34,"nivalis","niv","N016","multi","multi",160.357,219.232,323.819
+"N016-22",35,"nivalis","niv","N016","multi","multi",214.049,287.036,398.23
+"N016-22",36,"nivalis","niv","N016","multi","multi",273.942,346.888,484.579
+"N016-24",37,"nivalis","niv","N016","multi","plastic single",162.595,249.296,366.551
+"L023-3G",38,"gracilis","grac","L023G","single","fixed single",100.996,134.86,76.405
+"L023-3G",39,"gracilis","grac","L023G","single","fixed single",119.771,164.735,95.477
+"8-DxD-11",40,"drummondii","dru","8D","single","fixed single",136.844,227.05,307.43
+"8-DxD-12",41,"drummondii","dru","8D","single","fixed single",156.194,245.483,358.252
+"10-DxD-12",42,"drummondii","dru","10D","single","fixed single",118.914,185.962,258.317
+"10-DxD-15",43,"drummondii","dru","10D","single","fixed single",139.493,216.044,403.606
+"10-DxD-16",44,"drummondii","dru","10D","single","fixed single",147.172,236.635,258.213
+"746-6-1",45,"drummondii","dru","746","single","fixed single",145.462,225.21,287.463
+"B011-2",46,"buckleyi","buck","B011","multi","multi",326.15,359.019,629.168
+"L023-1G",47,"gracilis","grac","L023G","single","fixed single",84.047,140.745,109.324
+"L023-3",48,"longifolia","long","L023","multi","multi",192.313,311.106,363.535
+"L023-4G",49,"gracilis","grac","L023G","single","fixed single",71.187,118.299,74.413
+"L023-4G",50,"gracilis","grac","L023G","single","fixed single",82.474,134.18,91.225
+"L023-5G",51,"gracilis","grac","L023G","single","fixed single",76.727,137.82,101.756
+"L031-19",52,"longifolia","long","L031","multi","plastic single",200.522,276.3,403.765
+"L031-18",53,"longifolia","long","L031","multi","multi",248.631,355.59,588.435
+"L039-2",54,"longifolia","long","L039","multi","plastic single",180,256.177,314.148
+"L198-11",55,"nana","nana","L198","multi","multi",299.345,348.558,619.459
+"L198-11",56,"nana","nana","L198","multi","multi",289.598,353.474,597.822
+"N015-21",57,"nivalis","niv","N015","multi","plastic single",258.591,283.444,413.767
+"B003-13",58,"buckleyi","buck","B003","multi","plastic single",208.034,267.916,331.447
+"L023-3",59,"longifolia","long","L023","multi","multi",258.691,354.397,491.101
+"L023-3",60,"longifolia","long","L023","multi","multi",212.499,298.992,461.393
+"L023-3",61,"longifolia","long","L023","multi","plastic single",142.725,266.779,272.826
+"L023-6",62,"longifolia","long","L023","multi","plastic single",141.522,224.983,284.833
+"L023-8",63,"longifolia","long","L023","multi","multi",162.136,287.37,474.033
+"L198-11",64,"nana","nana","L198","multi","plastic single",166.41,226.394,236.291
+"L200-7",65,"nana","nana","L200","multi","multi",198.488,293.816,473.809
+"L200-9",66,"nana","nana","L200","multi","multi",230.19,317.359,533.028
+"L201-10",67,"nana","nana","L201","multi","multi",215.635,257.828,345.24
+"N017-3",68,"nivalis","niv","N017","multi","plastic single",114.905,216.194,166.356

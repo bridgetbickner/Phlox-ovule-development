@@ -1,0 +1,101 @@
+"id","species","species_short","pop.id","fruit.cat","fruit.cat_short","f.length.avg","f.width.avg"
+"600A-16","drummondii","dru","680A","fixed single","FS",4925.225,2593.51833333333
+"656A-10","drummondii","dru","656A","fixed single","FS",4888.636,2344.28333333333
+"656A-12","drummondii","dru","656A","fixed single","FS",5112.57133333333,2237.17233333333
+"656A-16","drummondii","dru","656A","fixed single","FS",4537.39566666667,2275.38833333333
+"660-2","drummondii","dru","660","fixed single","FS",4755.5375,2222.795
+"662-9","drummondii","dru","662","fixed single","FS",5035.089,2479.664
+"667-4","drummondii","dru","667","fixed single","FS",4511.61866666667,2140.285
+"669-1","drummondii","dru","669","fixed single","FS",4963.08566666667,1580.15833333333
+"669-2","drummondii","dru","669","fixed single","FS",4390.978,2035.07266666667
+"669-10","drummondii","dru","669","fixed single","FS",4777.513,2392.46533333333
+"669-11","drummondii","dru","669","fixed single","FS",4367.21633333333,2086.42033333333
+"669-15","drummondii","dru","669","fixed single","FS",4653.97566666667,2038.77533333333
+"676-19","drummondii","dru","676","fixed single","FS",4765.00233333333,2276.446
+"676-21","drummondii","dru","676","fixed single","FS",4868.524,2437.508
+"677-2","drummondii","dru","677","fixed single","FS",4199.40033333333,2274.14533333333
+"679-8","drummondii","dru","679","fixed single","FS",4876.63666666667,2532.86066666667
+"679-9","drummondii","dru","679","fixed single","FS",4972.289,2257.048
+"679-15","drummondii","dru","679","fixed single","FS",4360.60466666667,2263.447
+"679-19","drummondii","dru","679","fixed single","FS",5232.34633333333,2269.33666666667
+"679-21","drummondii","dru","679","fixed single","FS",4954.30566666667,2326.22866666667
+"690-3","drummondii","dru","690","fixed single","FS",4601.63766666667,2317.44566666667
+"681-6","roemeriana","roe","681","multi","PM",5832.94533333333,3215.349
+"681-9","roemeriana","roe","681","multi","PM",6473.88533333333,3237.45566666667
+"681-11","roemeriana","roe","681","multi","PM",6484.82,3319.25633333333
+"681-12","roemeriana","roe","681","multi","PM",6993.979,3110.3925
+"681-16","roemeriana","roe","681","multi","PM",6423.56066666667,3257.10266666667
+"681-18","roemeriana","roe","681","multi","PM",6018.92466666667,3272.59033333333
+"681-19","roemeriana","roe","681","multi","PM",5800.80733333333,3154.31966666667
+"681-21","roemeriana","roe","681","multi","PM",6111.46066666667,3126.51566666667
+"681-27","roemeriana","roe","681","multi","PM",6037.78133333333,2975.97
+"681-28","roemeriana","roe","681","multi","PM",6212.51866666667,3100.93733333333
+"681-29","roemeriana","roe","681","multi","PM",6505.24966666667,3088.425
+"682-3","roemeriana","roe","682","multi","PM",5757.7,3191.56
+"687-9","roemeriana","roe","687","multi","PM",7384.5895,3306.187
+"687-14","roemeriana","roe","687","multi","PM",6569.583,3475.357
+"689-8","roemeriana","roe","687","multi","PM",6369.111,3048.062
+"693-4","roemeriana","roe","693","multi","PM",4990.118,2475.5055
+"693-10","roemeriana","roe","693","multi","PM",6192.673,3106.93166666667
+"693-11","roemeriana","roe","693","multi","PM",6995.7105,2949.0205
+"unknownQTL","roemeriana","roe","","multi","PM",6430.614,3033.29866666667
+"L122-1","longifolia","long","L122","fixed single","FS",6044.727,2429.434
+"L122-2","longifolia","long","L122","fixed single","FS",6483.03566666667,2715.53733333333
+"L122-3","longifolia","long","L122","fixed single","FS",5989.01866666667,2371.90066666667
+"L122-4","longifolia","long","L122","fixed single","FS",4381.77266666667,1886.173
+"L122-5","longifolia","long","L122","fixed single","FS",5845.575,2313.25233333333
+"L126-15","longifolia","long","L126","fixed single","FS",5535.22333333333,2340.62333333333
+"L126-23","longifolia","long","L126","fixed single","FS",6036.11233333333,2643.05466666667
+"L126-25","longifolia","long","L126","fixed single","FS",5420.357,2104.91933333333
+"L126-28","longifolia","long","L126","fixed single","FS",4910.82333333333,2066.07633333333
+"L126-34","longifolia","long","L126","fixed single","FS",6006.356,2379.917
+"L132-5","longifolia","long","L132","multi","PM",5227.08133333333,2148.90733333333
+"L132-13","longifolia","long","L132","multi","PM",6026.82,2468.96533333333
+"L132-19","longifolia","long","L132","multi","PM",5289.472,2276.20033333333
+"L132-20","longifolia","long","L132","multi","PM",5578.77933333333,2111.455
+"L138-19","longifolia","long","L138","multi","PM",4649.23133333333,2086.012
+"L138-21","longifolia","long","L138","multi","PM",5452.46866666667,2293.57266666667
+"L138-31","longifolia","long","L138","multi","PM",5947.549,2500.18033333333
+"L138-32","longifolia","long","L138","multi","PM",5376.25433333333,2279.238
+"L138-37","longifolia","long","L138","multi","PM",5432.55233333333,2261.046
+"L138-40","longifolia","long","L138","multi","PM",5611.108,2375.15033333333
+"L145-4","longifolia","long","L145","multi","PM",6020.42933333333,2598.85033333333
+"L145-24","longifolia","long","L145","multi","PM",5415.88433333333,2358.654
+"L178-1","longifolia","long","L178","multi","PM",5283.226,2203.80966666667
+"L178-2","longifolia","long","L178","multi","PM",4572.30966666667,2014.955
+"L178-3","longifolia","long","L178","multi","PM",5434.039,2193.54666666667
+"L183-8","longifolia","long","L183","multi","PM",5244.49466666667,2153.26333333333
+"L183-9","longifolia","long","L183","multi","PM",4885.70266666667,2245.76866666667
+"L183-11","longifolia","long","L183","multi","PM",5929.83566666667,2185.24066666667
+"L183-14","longifolia","long","L183","multi","PM",5846.75066666667,2318.90766666667
+"L183-21","longifolia","long","L183","multi","PM",4899.07133333333,2093.496
+"L184-1","longifolia","long","L184","fixed single","FS",5577.74166666667,2391.905
+"L184-2","longifolia","long","L184","fixed single","FS",5663.51866666667,2785.96666666667
+"L184-5","longifolia","long","L184","fixed single","FS",5670.194,2744.07066666667
+"L184-8","longifolia","long","L184","fixed single","FS",6043.05133333333,2440.89066666667
+"L184-11","longifolia","long","L184","fixed single","FS",6682.41466666667,2646.907
+"L196-1","longifolia","long","L196","fixed single","FS",4965.845,1881.41033333333
+"L196-2","longifolia","long","L196","fixed single","FS",5600.728,2205.695
+"L196-3","longifolia","long","L196","fixed single","FS",5204.45133333333,2038.98766666667
+"L196-4","longifolia","long","L196","fixed single","FS",5140.97366666667,2299.00933333333
+"L196-5","longifolia","long","L196","fixed single","FS",5467.56466666667,2183.771
+"N016-1","nivalis","niv","N016","multi","PM",4364.47466666667,1721.34866666667
+"N016-2","nivalis","niv","N016","multi","PM",4311.32433333333,1785.01433333333
+"N016-3","nivalis","niv","N016","multi","PM",4227.50466666667,1820.79933333333
+"N016-4","nivalis","niv","N016","multi","PM",4123.92366666667,1809.293
+"N016-5","nivalis","niv","N016","multi","PM",4446.84333333333,1769.543
+"N016-6","nivalis","niv","N016","multi","PM",4242.31333333333,1942.73633333333
+"N016-8","nivalis","niv","N016","multi","PM",4105.50433333333,1760.38133333333
+"N016-9","nivalis","niv","N016","multi","PM",4164.371,1916.775
+"N016-10","nivalis","niv","N016","multi","PM",4122.21033333333,2018.67566666667
+"N016-11","nivalis","niv","N016","multi","PM",4363.387,1741.879
+"N016-12","nivalis","niv","N016","multi","PM",4184.44133333333,1707.65433333333
+"N016-13","nivalis","niv","N016","multi","PM",4372.172,1790.645
+"N016-14","nivalis","niv","N016","multi","PM",4143.19866666667,1867.936
+"N016-15","nivalis","niv","N016","multi","PM",3778.416,1756.599
+"N016-16","nivalis","niv","N016","multi","PM",4527.394,1631.09866666667
+"N016-17","nivalis","niv","N016","multi","PM",3562.18133333333,1536.84566666667
+"N016-18","nivalis","niv","N016","multi","PM",4047.71366666667,1686.18433333333
+"N016-19","nivalis","niv","N016","multi","PM",4741.01266666667,1917.221
+"N016-20","nivalis","niv","N016","multi","PM",4144.82633333333,1951.47933333333
+"N016-21","nivalis","niv","N016","multi","PM",3961.41,1725.186
