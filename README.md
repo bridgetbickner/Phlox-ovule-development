@@ -7,13 +7,21 @@ Preprint posted on bioRxiv; submitted to a peer-reviewed journal.
 ## Repository contents
 ### Data files
 population_data_cleaned_no-Buck.csv
+
 histology.csv
+
 histology_long_format.csv
+
 ovary.csv
+
 ovary_long_format.csv
+
 fruit.csv
+
 fruit_long_format.csv
+
 metadata.csv
+
 ### Scripts
 DevelopmentProject_clean(12:17:25).qmd
 
@@ -34,6 +42,8 @@ A full list of package versions used is provided in: sessionInfo.txt
 For questions about the data or analyses, please contact:
 
 Bridget Bickner 
+
 Harvard University
+
 bbickner@fas.harvard.edu
 
