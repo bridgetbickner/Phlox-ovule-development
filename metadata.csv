@@ -1,0 +1,70 @@
+﻿data_file,column_name,description,data_type,units,notes
+population_data_cleaned_NoBuck,pop.id,name of sampled collection site,categorical,,
+population_data_cleaned_NoBuck,latitude,latitude of collection site,numeric,decimal degrees,"WGS84, positive north"
+population_data_cleaned_NoBuck,longitude,longitude of collection site,numeric,decimal degrees,"WGS84, positive east"
+population_data_cleaned_NoBuck,species,Phlox (or Microsteris)  species sampled at collection site,categorical,,
+histology,id,unique identifier for each individual,categorical,,
+histology,unique.ovary,unique identifier for each ovary sampled,categorical,,
+histology,species,Phlox (or Microsteris) species of individual sampled,categorical,,
+histology,species_short,shortened name of each species,categorical,,
+histology,pop,name of collection site OR name of crossing family in the greenhouse,categorical,,crossing family in the greenhouse only applies to P. drummondii and P. roemeriana
+histology,pop.morph,population-based category of ovule packaging variation,categorical,,"""single"" is populations with only the single-ovulate phenotype. ""multi"" is populations with any multi-ovulate indivuals observed. "
+histology,morph.category,ovary-based category of ovule packaging variation,categorical,,"""fixed single"" is single-ovulate ovaries from single-ovulate populations. ""plastic single"" is single-ovulate ovaries from multi-ovulate populations. ""multi"" is multi-ovulate ovaries from multi-ovulate populations"
+histology,max.ovary length,maximum ovary length from measured histology sections of a unique ovary,numeric,um,"measured from ovary attachment to receptacle, along the central septum to parallel to the highest point of the adjacent locule chamber"
+histology,max.ovary.width,maximum ovary width from measured histology sections of a unique ovary,numeric,um,measured at the widest point from the outside of the ovary wall
+histology,max.petal.length,maximum petal length from measured histology sections of a unique ovary,numeric,um,
+histology_long_format,id,unique identifier for each individual,categorical,,
+histology_long_format,unique.ovary,unique identifier for each ovary sampled,categorical,,
+histology_long_format,species,Phlox (or Microsteris) species of individual sampled,categorical,,
+histology_long_format,species_short,shortened name of each species,categorical,,
+histology_long_format,pop,name of collection site OR name of crossing family in the greenhouse,categorical,,crossing family in the greenhouse only applies to P. drummondii and P. roemeriana
+histology_long_format,pop.morph,population-based category of ovule packaging variation,categorical,,"""single"" is populations with only the single-ovulate phenotype. ""multi"" is populations with any multi-ovulate indivuals observed. "
+histology_long_format,morph.cat.long,locule-based category of ovule packaging variation,categorical,,"""fixed single"" is a single-ovulate locule from an individual from a single-ovulate population. ""plastic single"" is single-ovulate locule from an individual from a multi-ovulate population.  ""multi"" is multi-ovulate locule from an individual from a multi-ovulate population. Note, it is possible for two locules from the same unique ovary to have two different morph category designations (ex. plastic single and multi)."
+histology_long_format,max.ovary length,maximum ovary length from measured histology sections of a unique ovary,numeric,um,
+histology_long_format,max.ovary.width,maximum ovary width from measured histology sections of a unique ovary,numeric,um,
+histology_long_format,max.petal.length,maximum petal length from measured histology sections of a unique ovary,numeric,um,
+histology_long_format,locule,identifier for the specific locule from an ovary with multiple locules sampled ,categorical,,
+histology_long_format,separated.ov.avg,average (maximum) ovule primordia diameter for a particular locule,numeric,um,"If only a single ovule primordia formed in the locule, this value is the maximum ovule primordia diameter."
+histology_long_format,max.placenta.short.height.,maximum ratio of surface length of the placenta to the height of the placenta tissue (along the septum) ,numeric,,"This ratio is calculated from each measured section, and the maximum ratio is selected for downstream analysis."
+histology_long_format,ov.diam.ovary.length,ratio of average (maximum) ovule primordia diameter (per locule)  to maximum ovary length,numeric,,This is a ratio of separated.ov.avg to max.ovary.length
+ovary,id,unique identifier for each individual,categorical,,
+ovary,species,Phlox (or Microsteris) species of individual sampled,categorical,,
+ovary,species_short,shortened name of each species,categorical,,
+ovary,pop.id,name of collection site OR name of crossing family in the greenhouse,categorical,,crossing family in the greenhouse only applies to P. drummondii and P. roemeriana
+ovary,ovary.cat,ovary-based category of ovule packaging variation,categorical,,"""fixed single"" is single-ovulate ovaries from single-ovulate populations. ""plastic single"" is single-ovulate ovaries from multi-ovulate populations. ""multi"" is multi-ovulate ovaries from multi-ovulate populations"
+ovary,ovary.cat_short,shortened name of ovary.cat,categorical,,"""FS"" = fixed single; ""PS"" = plastic single, ""PM"" = plastic multi"
+ovary,ovary.length.1,length of ovary,numeric,um,measured from attachment at recepticle to base of style
+ovary,ovary.width.1,width of ovary,numeric,um,measured at widest point
+ovary,ov.pack.cat.1,"category of ovule packaging variation (single, bi, tri, four, multi), including if there is assymetry between locule chambers",categorical,,"if an ovary has different numbers of ovules in different chambers, the more frequent category is listed first (ex. 2 single and 1 bi-ovulate locule will be single/bi)"
+ovary,tot.ovule.count.1,total number of ovules per ovary,count,,
+ovary_long_format,id,unique identifier for each individual,categorical,,
+ovary_long_format,unique.ovary,unique identifier for each ovary sampled,categorical,,
+ovary_long_format,species,Phlox (or Microsteris) species of individual sampled,categorical,,
+ovary_long_format,species_short,shortened name of each species,categorical,,
+ovary_long_format,pop.id,name of collection site OR name of crossing family in the greenhouse,categorical,,crossing family in the greenhouse only applies to P. drummondii and P. roemeriana
+ovary_long_format,ovary.cat,locule-based category of ovule packaging variation,categorical,,"""fixed single"" is single-ovulate ovaries from single-ovulate populations. ""plastic single"" is single-ovulate locules from multi-ovulate populations, regardless if other locules are single-ovulate or multi-ovulate. ""multi"" is multi-ovulate locules from multi-ovulate populations, regardless if other locules in the same ovary are single- or multi-ovulate."
+ovary_long_format,ovary.cat_short,shortened name of ovary.cat,categorical,,"""FS"" = fixed single; ""PS"" = plastic single, ""PM"" = plastic multi"
+ovary_long_format,ovary.length.1,length of ovary measured from attachment at recepticle to base of style,numeric,um,measured from attachment at recepticle to base of style
+ovary_long_format,ovary.width.1,width of ovary at widest point,numeric,um,measured at widest point
+ovary_long_format,ov.pack.cat.1,"category of ovule packaging variation (single, bi, tri, four, multi), including if there is assymetry between locule chambers",categorical,,"if an ovary has different numbers of ovules in different chambers, the more frequent category is listed first (ex. 2 single and 1 bi-ovulate locule will be single/bi)"
+ovary_long_format,tot.ovule.count.1,total number of ovules per ovary,count,,
+ovary_long_format,separated.ov.avg,average ovule length for each sampled locule,numeric,um,
+ovary_long_format,sep.ov.width,avearge ovule width for each sampled locule,numeric,um,"ovules measured at their widest point, perpendicular to the length measurement"
+fruit,id,unique identifier for each individual,categorical,,
+fruit,species,Phlox (or Microsteris) species of individual sampled,categorical,,
+fruit,species_short,shortened name of each species,categorical,,
+fruit,pop.id,name of collection site,categorical,,
+fruit,fruit.cat,population-based category of seed packaging variation,categorical,,"""single"" is populations with only the single-ovulate phenotype. ""multi"" is populations with any multi-ovulate indivuals observed. "
+fruit,fruit.cat_short,shortened name of fruit.cat,categorical,,"""FS"" = fixed single;  ""PM"" = plastic multi"
+fruit,f.length.avg,average length of fruit capsule,numeric,um,average length of three measured valves 
+fruit,f.width.avg,average width of fruit capsule,numeric,um,average width of three measured valves 
+fruit_long_format,id,unique identifier for each individual,categorical,,
+fruit_long_format,species,Phlox (or Microsteris) species of individual sampled,categorical,,
+fruit_long_format,species_short,shortened name of each species,categorical,,
+fruit_long_format,pop.id,name of collection site,categorical,,
+fruit_long_format,fruit.cat,seed-based category of seed packaging variation,categorical,,"""fixed single"" is single-seeds from individuals from single-ovulate populations. ""plastic single"" is single-seeds from individuals with multi-seeds as well. ""multi"" is multi-seeds  from individuals with multi-seed phenotype"
+fruit_long_format,fruit.cat_short,shortened name of fruit.cat,categorical,,"""FS"" = fixed single; ""PS"" = plastic single, ""PM"" = plastic multi"
+fruit_long_format,f.length.avg,average length of fruit capsule,numeric,um,average length of three measured valves 
+fruit_long_format,f.width.avg,average width of fruit capsule,numeric,um,average width of three measured valves 
+fruit_long_format,separated.seed.avg,average seed length per category per individual,numeric,um,average length of three seeds (after separating plastic single and plastic multi seeds into separate observations)
+fruit_long_format,sep.seed.width,average seed width per category per individual,numeric,um,average width of three seeds measured a the widest point perpendicular to the length measurement (after separating plastic single and plastic multi seeds into separate observations)
